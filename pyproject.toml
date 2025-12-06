@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "you-are-my-eyes-mcp"
+version = "0.1.0"
+description = "MCP server that provides AI assistants with access to browser, documents, logs, and system context"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Hackathon Team", email = "team@example.com"}
+]
+keywords = ["mcp", "ai-assistant", "browser-automation", "context-provider"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "fastmcp>=2.0.0",
+    "playwright>=1.40.0",
+    "pypdf2>=3.0.0",
+    "pyperclip>=1.8.0",
+    "pillow>=10.0.0",
+    "hypothesis>=6.90.0",
+    "pytest>=7.4.0",
+    "paramiko>=3.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+you-are-my-eyes = "you_are_my_eyes.server_fastmcp:main"
+you-are-my-eyes-legacy = "you_are_my_eyes.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

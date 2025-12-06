@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "you-are-my-eyes": {
+      "command": "/Users/nio/Desktop/you-are-my-eyes/you-are-my-eyes/venv/bin/python",
+      "args": ["-m", "you_are_my_eyes.server"],
+      "cwd": "/Users/nio/Desktop/you-are-my-eyes/you-are-my-eyes",
+      "env": {
+        "PYTHONPATH": "/Users/nio/Desktop/you-are-my-eyes/you-are-my-eyes/src"
+      }
+    }
+  }
+}

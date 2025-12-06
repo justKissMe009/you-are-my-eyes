@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload and Form Submission Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group {
+            margin: 10px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>File Upload and Form Submission Test Page</h1>
+    
+    <div class="form-section">
+        <h2>File Upload Form</h2>
+        <form id="upload-form" method="post" enctype="multipart/form-data" action="#" onsubmit="handleUploadSubmit(event)">
+            <div class="form-group">
+                <label for="file-input">Choose File:</label>
+                <input type="file" id="file-input" name="upload-file" accept=".txt,.pdf,.jpg,.png">
+            </div>
+            <div class="form-group">
+                <label for="description">File Description:</label>
+                <textarea id="description" name="description" rows="3" placeholder="Describe the file..."></textarea>
+            </div>
+            <button type="submit">Upload File</button>
+        </form>
+        <div id="upload-result"></div>
+    </div>
+    
+    <div class="form-section">
+        <h2>Contact Form</h2>
+        <form id="contact-form" method="post" action="#" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="support">Technical Support</option>
+                    <option value="feedback">Feedback</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+        <div id="contact-result"></div>
+    </div>
+    
+    <div class="form-section">
+        <h2>Search Form (GET Method)</h2>
+        <form id="search-form" method="get" action="#" onsubmit="handleSearchSubmit(event)">
+            <div class="form-group">
+                <label for="query">Search Query:</label>
+                <input type="text" id="query" name="q" placeholder="Enter search terms...">
+            </div>
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="all">All Categories</option>
+                    <option value="docs">Documentation</option>
+                    <option value="code">Code</option>
+                    <option value="issues">Issues</option>
+                </select>
+            </div>
+            <button type="submit">Search</button>
+        </form>
+        <div id="search-result"></div>
+    </div>
+
+    <script>
+        function handleUploadSubmit(event) {
+            event.preventDefault();
+            const resultDiv = document.getElementById('upload-result');
+            const fileInput = document.getElementById('file-input');
+            const description = document.getElementById('description').value;
+            
+            if (fileInput.files.length === 0) {
+                resultDiv.innerHTML = '<div class="error">Please select a file to upload.</div>';
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            resultDiv.innerHTML = `
+                <div class="success">
+                    File upload simulation successful!<br>
+                    File: ${file.name} (${file.size} bytes)<br>
+                    Type: ${file.type}<br>
+                    Description: ${description || 'No description provided'}
+                </div>
+            `;
+        }
+        
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const resultDiv = document.getElementById('contact-result');
+            const formData = new FormData(event.target);
+            
+            // Simulate validation
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            if (!name || !email || !subject || !message) {
+                resultDiv.innerHTML = '<div class="error">All fields are required.</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="success">
+                    Contact form submitted successfully!<br>
+                    Name: ${name}<br>
+                    Email: ${email}<br>
+                    Subject: ${subject}<br>
+                    Message: ${message.substring(0, 50)}${message.length > 50 ? '...' : ''}
+                </div>
+            `;
+        }
+        
+        function handleSearchSubmit(event) {
+            event.preventDefault();
+            const resultDiv = document.getElementById('search-result');
+            const formData = new FormData(event.target);
+            const query = formData.get('q');
+            const category = formData.get('category');
+            
+            if (!query) {
+                resultDiv.innerHTML = '<div class="error">Please enter a search query.</div>';
+                return;
+            }
+            
+            // Simulate URL change for GET request
+            const url = new URL(window.location);
+            url.searchParams.set('q', query);
+            url.searchParams.set('category', category);
+            window.history.pushState({}, '', url);
+            
+            resultDiv.innerHTML = `
+                <div class="success">
+                    Search completed!<br>
+                    Query: "${query}"<br>
+                    Category: ${category}<br>
+                    URL updated with search parameters.
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
